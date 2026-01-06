@@ -1,0 +1,10 @@
+# Biên dịch với CMake
+mkdir build
+cd build
+cmake ..
+cmake --build .
+
+# Hoặc biên dịch thủ công với g++
+g++ -std=c++11 -c serial.cpp -o serial.o
+g++ -std=c++11 master.cpp serial.o -o master.exe -lwinmm
+g++ -std=c++11 client.cpp serial.o -o client.exe -lwinmm

@@ -1,0 +1,12 @@
+Ví dụ kết nối với thiết bị thật
+cpp
+// Kết nối tới thiết bị đo lường
+if (!serial.connect("COM3", CBR_115200)) {
+    // Xử lý lỗi
+}
+
+// Gửi lệnh yêu cầu dữ liệu
+serial.writeData("#01\r\n");
+
+// Đọc phản hồi
+std::string data = serial.readData();
